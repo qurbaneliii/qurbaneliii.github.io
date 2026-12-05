@@ -1,4 +1,4 @@
-import { Github, Menu, X } from 'lucide-react';
+import { ChartNoAxesColumnIncreasing, Github, Menu, X } from 'lucide-react';
 import { useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
 import { profile } from '../data/profile';
 
@@ -56,8 +56,11 @@ export function Navbar() {
           {navItems.map(({ label, href }) => (
             <a key={href} href={href} onClick={followSection}>{label}</a>
           ))}
-          <a className="nav-github" href={profile.github}>
+          <a className="nav-profile" href={profile.github}>
             <Github size={17} aria-hidden="true" /> GitHub
+          </a>
+          <a className="nav-profile" href={profile.kaggle}>
+            <ChartNoAxesColumnIncreasing size={17} aria-hidden="true" /> Kaggle
           </a>
         </div>
       </nav>

@@ -3,6 +3,8 @@ import { colorectalStudy as study } from '../data/projects';
 import { ProjectActions } from './ProjectCard';
 
 export function ResearchCase() {
+  const { validation } = study;
+
   return (
     <article id={study.id} tabIndex={-1} aria-labelledby="research-title" className="research-case">
       <div className="research-intro">
@@ -11,30 +13,33 @@ export function ResearchCase() {
         <p className="research-summary">{study.summary}</p>
       </div>
       <div className="research-results">
-        <h4>External validation</h4>
-        <p className="cohort">{study.externalCohort}</p>
-        <dl className="result-list">
-          {study.results.map(({ value, label }) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="result-scope">{study.scope}</p>
-        <details className="study-chart">
-          <summary>View validation curves</summary>
-          <a href={study.chart.original} aria-label="Open the full-size validation curves on GitHub">
-            <img
-              src={study.chart.src}
-              width={study.chart.width}
-              height={study.chart.height}
-              alt={study.chart.alt}
-              loading="lazy"
-              decoding="async"
-            />
-          </a>
-        </details>
+        <a className="validation-review" href={validation.review.href}>
+          {validation.review.label} <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+        <h4>External preprocessing comparison</h4>
+        <p className="cohort">{validation.cohort}</p>
+        <p className="validation-conditions">{validation.conditions}</p>
+        <table className="validation-table">
+          <caption className="sr-only">Joint RMA and training-frozen preprocessing on the same external cohort</caption>
+          <thead>
+            <tr>
+              <th scope="col">Metric</th>
+              <th scope="col">Joint RMA</th>
+              <th scope="col">Training-frozen</th>
+            </tr>
+          </thead>
+          <tbody>
+            {validation.rows.map(({ label, jointRma, trainingFrozen }) => (
+              <tr key={label}>
+                <th scope="row">{label}</th>
+                <td>{jointRma}</td>
+                <td>{trainingFrozen}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="validation-errors">{validation.errorSummary}</p>
+        <p className="result-scope">{validation.scope}</p>
       </div>
       <div className="research-methods">
         <p>{study.methods}</p>

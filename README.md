@@ -59,7 +59,7 @@ Settings -> Pages -> Source -> GitHub Actions
 
 Project descriptions and evidence links are maintained in `src/data/projects.ts`. Recent GitHub activity is loaded only when the disclosure is opened. The main project cards and profile links are available independently of the GitHub API.
 
-- [Colorectal external validation report](https://github.com/qurbaneliii/colorectal-field-cancerization/blob/9f721db1d498444996df13f54cb6a478554ca83b/reports/external_validation_report.md) and [ROC / precision-recall figure](https://github.com/qurbaneliii/colorectal-field-cancerization/blob/9f721db1d498444996df13f54cb6a478554ca83b/results/figures/external_validation_roc_pr.png).
+- [Phase III external comparison](https://github.com/qurbaneliii/colorectal-field-cancerization/blob/ae08c4b7342c547fc9333a7bc1186b1d8cd8e296/reports/phase_iii/frozen_preprocessing/05_PLATFORM_TRANSPORT.md) compares joint RMA and training-frozen preprocessing at the same cutoff. [PR #10](https://github.com/qurbaneliii/colorectal-field-cancerization/pull/10) records the experimental update.
 - The DDR image is from the [committed Streamlit dashboard](https://github.com/qurbaneliii/ddr-ai-system/blob/1ec19012f7f0f1c3780f4d82dda186b901ea0c84/ddr_ai_system/docs/evidence/streamlit-overview.png).
 - The ARIA image is from the [light-mode Create screen](https://github.com/qurbaneliii/AI-Social-Media-Manager/blob/7166329fd1209292ed020b5975f6ec4ef3d99063/docs/product/screenshots/after/light/desktop/create-1440x900.png).
 - The sharing card is published from the public folder as social-preview.png.

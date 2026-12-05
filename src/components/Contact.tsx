@@ -1,8 +1,9 @@
-import { ArrowUpRight, Github, Linkedin, Mail, PenLine } from 'lucide-react';
+import { ArrowUpRight, ChartNoAxesColumnIncreasing, Github, Linkedin, Mail, PenLine } from 'lucide-react';
 import { profile } from '../data/profile';
 
 const links = [
   { label: 'GitHub', href: profile.github, icon: Github },
+  { label: 'Kaggle', href: profile.kaggle, icon: ChartNoAxesColumnIncreasing },
   { label: 'LinkedIn', href: profile.linkedin, icon: Linkedin },
   { label: 'Medium', href: profile.medium, icon: PenLine },
 ];

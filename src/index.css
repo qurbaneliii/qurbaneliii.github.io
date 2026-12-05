@@ -131,7 +131,7 @@ summary:focus-visible {
   text-underline-offset: .25em;
 }
 
-.nav-links .nav-github,
+.nav-links .nav-profile,
 .menu-toggle {
   padding-inline: .8rem;
   border: 1px solid #a9b7a9;
@@ -150,8 +150,7 @@ summary:focus-visible {
 .role,
 .project-category,
 .case-index > p,
-.cohort,
-.result-list dt {
+.cohort {
   font-family: var(--mono);
   font-size: .765rem;
   line-height: 1.4;
@@ -311,61 +310,81 @@ summary:focus-visible {
   color: #d1e6d5;
 }
 
-.result-list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .45rem;
-  margin-block: 1.35rem 1rem;
-  padding-block: .8rem;
-  border-block: 1px solid #719383;
+.validation-review {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .4rem;
+  margin-block: -.45rem .25rem;
+  color: #d1e6d5;
+  font-family: var(--mono);
+  font-size: .74rem;
 }
 
-.result-list > div {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: center;
+.validation-review:hover {
+  text-decoration: underline;
+  text-underline-offset: .22em;
 }
 
-.result-list dt { color: #d1e6d5; }
+.validation-conditions,
+.validation-errors {
+  font-size: .88rem;
+  line-height: 1.5;
+}
 
-.result-list dd {
-  font-family: var(--display);
-  font-size: clamp(1.45rem, 3.5vw, 3.15rem);
-  font-variant-numeric: lining-nums tabular-nums;
-  letter-spacing: -.065em;
-  line-height: 1.12;
+.validation-conditions {
+  margin-top: .3rem;
+  color: #e2eee4;
+}
+
+.validation-table {
+  width: 100%;
+  margin-block: 1.1rem .85rem;
+  border-collapse: collapse;
+  font-size: clamp(.78rem, 1.45vw, .925rem);
+}
+
+.validation-table th,
+.validation-table td {
+  padding: .52rem clamp(.32rem, 1.05vw, .7rem);
+  border-bottom: 1px solid #719383;
+  text-align: left;
+}
+
+.validation-table thead th {
+  color: #d1e6d5;
+  font-size: .85em;
+  font-weight: 650;
+}
+
+.validation-table tbody th {
+  max-width: 11ch;
+  padding-inline-start: 0;
+  font-weight: 550;
+}
+
+.validation-table thead th:first-child { padding-inline-start: 0; }
+
+.validation-table td {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.validation-table td:last-child {
+  background: #244c3c;
+  font-weight: 700;
+}
+
+.validation-errors {
+  margin-bottom: .55rem;
+  font-weight: 650;
 }
 
 .result-scope {
   max-width: 34rem;
   color: #e2eee4;
-  font-size: .88rem;
+  font-size: .85rem;
   line-height: 1.55;
-}
-
-.study-chart {
-  margin-top: .8rem;
-  border-top: 1px solid #719383;
-}
-
-.study-chart summary {
-  min-height: 44px;
-  padding-block: .7rem;
-  cursor: pointer;
-  color: #fbfbec;
-  font-size: .875rem;
-  font-weight: 650;
-}
-
-.study-chart a {
-  display: block;
-  padding: .25rem;
-  background: #fff;
-}
-
-.study-chart img {
-  width: 100%;
-  height: auto;
 }
 
 .research-results :focus-visible { outline-color: #e7b88f; }
@@ -689,7 +708,7 @@ summary:focus-visible {
 
   .nav-links a { padding-inline: .6rem; }
 
-  .nav-links .nav-github { border: 0; }
+  .nav-links .nav-profile { border: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -29,37 +29,41 @@ export const colorectalStudy = {
   summary:
     'A reanalysis of public microarray cohorts to investigate gene-expression changes in normal-appearing tissue adjacent to colorectal tumors.',
   methods:
-    'The study uses paired expression analysis and patient-grouped nested validation. The external analysis evaluates a two-gene model with a threshold fixed on the development cohort.',
+    'The study uses paired expression analysis and patient-grouped validation. The Phase III experiment compares two preprocessing pipelines using the same two-gene L2 logistic-regression specification.',
   proof: 'The field analysis reported 101 candidate genes, with 74 retaining support after tissue-composition adjustment.',
   tech: ['R', 'Bioconductor', 'limma', 'Python', 'scikit-learn'],
   repository: 'https://github.com/qurbaneliii/colorectal-field-cancerization',
   evidence: {
-    label: 'Read the validation report',
-    href: 'https://github.com/qurbaneliii/colorectal-field-cancerization/blob/9f721db1d498444996df13f54cb6a478554ca83b/reports/external_validation_report.md',
+    label: 'Read the Phase III results',
+    href: 'https://github.com/qurbaneliii/colorectal-field-cancerization/blob/ae08c4b7342c547fc9333a7bc1186b1d8cd8e296/reports/phase_iii/frozen_preprocessing/05_PLATFORM_TRANSPORT.md',
   },
   manuscript: 'https://github.com/qurbaneliii/colorectal-field-cancerization/blob/main/manuscript/manuscript.md',
-  externalCohort: 'GSE41258 · Tumor vs. normal colon',
-  chart: {
-    src: '/projects/colorectal-roc-pr.webp',
-    width: 1100,
-    height: 579,
-    alt: 'ROC and precision-recall curves for tumor versus normal colon on GSE41258',
-    original: 'https://github.com/qurbaneliii/colorectal-field-cancerization/blob/9f721db1d498444996df13f54cb6a478554ca83b/results/figures/external_validation_roc_pr.png',
+  validation: {
+    review: { label: 'Phase III experiment · PR #10', href: 'https://github.com/qurbaneliii/colorectal-field-cancerization/pull/10' },
+    cohort: 'GSE41258 · Tumor vs. normal colon',
+    conditions: '233 arrays from 190 patients at the fixed 0.41 cutoff.',
+    rows: [
+      { label: 'Macro-F1', jointRma: '0.8548', trainingFrozen: '0.9491' },
+      { label: 'Balanced accuracy', jointRma: '80.8%', trainingFrozen: '93.7%' },
+      { label: 'Specificity', jointRma: '61.5%', trainingFrozen: '88.5%' },
+      { label: 'Sensitivity', jointRma: '100.0%', trainingFrozen: '98.9%' },
+      { label: 'ROC-AUC', jointRma: '0.9827', trainingFrozen: '0.9829' },
+    ],
+    errorSummary: 'False positives fell from 20 to 6. False negatives rose from 0 to 2.',
+    scope:
+      'This is a retrospective comparison on a previously analyzed cohort. Independent validation of the healthy-versus-adjacent field-effect task is pending.',
   },
-  results: [
-    { value: '0.9829', label: 'ROC-AUC' },
-    { value: '0.8282', label: 'Macro-F1' },
-    { value: '190', label: 'Patients' },
-  ],
-  scope:
-    'These results describe retrospective tumor-versus-normal classification. The healthy-versus-adjacent field-effect question still needs independent validation.',
 } satisfies Project & {
   methods: string;
   manuscript: string;
-  externalCohort: string;
-  chart: { src: string; width: number; height: number; alt: string; original: string };
-  results: { value: string; label: string }[];
-  scope: string;
+  validation: {
+    review: ProjectLink;
+    cohort: string;
+    conditions: string;
+    rows: { label: string; jointRma: string; trainingFrozen: string }[];
+    errorSummary: string;
+    scope: string;
+  };
 };
 
 export const productProjects: Project[] = [
