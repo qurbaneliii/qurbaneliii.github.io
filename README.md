@@ -1,4 +1,4 @@
-# Gurbanali Feyzullayev Portfolio
+# Qurbanəli Feyzullayev Portfolio
 
 Personal portfolio website for `qurbaneliii`, built with React, TypeScript, Vite, and Tailwind CSS, and deployed with GitHub Pages.
 
@@ -30,7 +30,7 @@ This repository contains the public portfolio website used to present projects, 
 ## Local Development
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -57,7 +57,12 @@ Settings -> Pages -> Source -> GitHub Actions
 
 ## Content Notes
 
-Featured projects are curated in `src/data/projects.ts` using public repository evidence. The lightweight GitHub section uses the public unauthenticated GitHub API and falls back gracefully if rate-limited.
+Project descriptions and evidence links are maintained in `src/data/projects.ts`. Recent GitHub activity is loaded only when the disclosure is opened. The main project cards and profile links are available independently of the GitHub API.
+
+- [Colorectal external validation report](https://github.com/qurbaneliii/colorectal-field-cancerization/blob/9f721db1d498444996df13f54cb6a478554ca83b/reports/external_validation_report.md) and [ROC / precision-recall figure](https://github.com/qurbaneliii/colorectal-field-cancerization/blob/9f721db1d498444996df13f54cb6a478554ca83b/results/figures/external_validation_roc_pr.png).
+- The DDR image is from the [committed Streamlit dashboard](https://github.com/qurbaneliii/ddr-ai-system/blob/1ec19012f7f0f1c3780f4d82dda186b901ea0c84/ddr_ai_system/docs/evidence/streamlit-overview.png).
+- The ARIA image is from the [light-mode Create screen](https://github.com/qurbaneliii/AI-Social-Media-Manager/blob/7166329fd1209292ed020b5975f6ec4ef3d99063/docs/product/screenshots/after/light/desktop/create-1440x900.png).
+- The sharing card is published from the public folder as social-preview.png.
 
 ## Status
 

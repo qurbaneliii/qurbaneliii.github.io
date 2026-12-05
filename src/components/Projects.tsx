@@ -1,22 +1,23 @@
-import { featuredProjects } from '../data/projects';
+import { productProjects, supportingProjects } from '../data/projects';
+import { GitHubStats } from './GitHubStats';
 import { ProjectCard } from './ProjectCard';
-import { SectionHeading } from './SectionHeading';
+import { ResearchCase } from './ResearchCase';
 
 export function Projects() {
   return (
-    <section id="projects" className="px-5 py-20 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <SectionHeading
-          eyebrow="Featured Projects"
-          title="Practical systems, not just experiments"
-          description="Selected public repositories that show AI engineering, machine learning, automation, APIs, frontend/backend structure, and healthcare-focused data science."
-        />
-
-        <div className="grid gap-6 lg:grid-cols-2">
-          {featuredProjects.map((project) => (
-            <ProjectCard key={project.name} project={project} />
-          ))}
+    <section id="projects" tabIndex={-1} aria-labelledby="projects-title" className="section work-section">
+      <div className="shell">
+        <h2 id="projects-title">Selected work</h2>
+        <ResearchCase />
+        <h2 className="work-subhead">Applied AI systems</h2>
+        <div className="featured-projects">
+          {productProjects.map((project) => <ProjectCard key={project.id} project={project} />)}
         </div>
+        <h2 className="work-subhead">Automation &amp; developer tools</h2>
+        <div className="other-projects">
+          {supportingProjects.map((project) => <ProjectCard key={project.id} project={project} />)}
+        </div>
+        <GitHubStats />
       </div>
     </section>
   );

@@ -1,31 +1,29 @@
+import { useEffect } from 'react';
 import { About } from './components/About';
 import { Contact } from './components/Contact';
-import { CurrentFocus } from './components/CurrentFocus';
-import { FocusAreas } from './components/FocusAreas';
 import { Footer } from './components/Footer';
-import { GitHubStats } from './components/GitHubStats';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { Projects } from './components/Projects';
-import { Skills } from './components/Skills';
 
-function App() {
+export default function App() {
+  useEffect(() => {
+    // A direct fragment link may load before React has rendered its target.
+    const target = document.getElementById(window.location.hash.slice(1));
+    target?.scrollIntoView({ behavior: 'instant' });
+  }, []);
+
   return (
-    <div className="min-h-screen bg-ink text-slate-100">
+    <>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <Navbar />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Hero />
-        <About />
-        <FocusAreas />
-        <Skills />
         <Projects />
-        <CurrentFocus />
-        <GitHubStats />
+        <About />
         <Contact />
       </main>
       <Footer />
-    </div>
+    </>
   );
 }
-
-export default App;

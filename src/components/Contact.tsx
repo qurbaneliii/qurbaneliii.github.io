@@ -1,55 +1,29 @@
-import { Github, Linkedin, Mail, PenLine } from 'lucide-react';
-import { SectionHeading } from './SectionHeading';
+import { ArrowUpRight, Github, Linkedin, Mail, PenLine } from 'lucide-react';
+import { profile } from '../data/profile';
 
 const links = [
-  {
-    label: 'GitHub',
-    href: 'https://github.com/qurbaneliii',
-    icon: Github,
-  },
-  {
-    label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/gurbanalifeyzullayev/',
-    icon: Linkedin,
-  },
-  {
-    label: 'Medium',
-    href: 'https://gurbanali.medium.com/',
-    icon: PenLine,
-  },
-  {
-    label: 'Email',
-    href: 'mailto:qurbanelifeyzullayev@gmail.com',
-    icon: Mail,
-  },
+  { label: 'GitHub', href: profile.github, icon: Github },
+  { label: 'LinkedIn', href: profile.linkedin, icon: Linkedin },
+  { label: 'Medium', href: profile.medium, icon: PenLine },
 ];
 
 export function Contact() {
   return (
-    <section id="contact" className="px-5 py-20 lg:px-8">
-      <div className="mx-auto max-w-4xl rounded-[2rem] border border-white/10 bg-gradient-to-br from-slate-900 to-slate-950 p-8 text-center shadow-2xl md:p-12">
-        <SectionHeading
-          eyebrow="Contact"
-          title="Open to collaboration and learning opportunities"
-          description="I am interested in AI products, data science, automation, bioinformatics, and developer tools with practical technical depth."
-        />
-
-        <div className="flex flex-wrap justify-center gap-3">
-          {links.map((link) => {
-            const Icon = link.icon;
-            return (
-              <a
-                key={link.href}
-                href={link.href}
-                target={link.href.startsWith('mailto:') ? undefined : '_blank'}
-                rel={link.href.startsWith('mailto:') ? undefined : 'noreferrer'}
-                className="inline-flex items-center gap-2 rounded-full border border-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:border-teal-300/40 hover:bg-teal-300/10"
-              >
-                <Icon className="h-4 w-4" aria-hidden="true" />
-                {link.label}
-              </a>
-            );
-          })}
+    <section id="contact" tabIndex={-1} aria-labelledby="contact-title" className="section">
+      <div className="shell">
+        <div className="contact-panel">
+          <div>
+            <h2 id="contact-title">Let’s talk.</h2>
+            <p>Open to collaborations and opportunities in AI engineering and data science.</p>
+            <div className="contact-links">
+              {links.map(({ label, href, icon: Icon }) => (
+                <a key={label} href={href}><Icon size={16} aria-hidden="true" /> {label}</a>
+              ))}
+            </div>
+          </div>
+          <a href={'mailto:' + profile.email} className="button button-primary">
+            <Mail size={17} aria-hidden="true" /> Email me <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>

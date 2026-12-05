@@ -1,26 +1,45 @@
+import { projects } from '../data/projects';
+
 export type GitHubRepo = {
   id: number;
   name: string;
   html_url: string;
-  description: string | null;
-  homepage: string | null;
   language: string | null;
-  updated_at: string;
   size: number;
   fork: boolean;
   archived: boolean;
 };
 
-export async function fetchPublicRepos(): Promise<GitHubRepo[]> {
-  const response = await fetch('https://api.github.com/users/qurbaneliii/repos?per_page=100&sort=updated');
+type RepoResult =
+  | { status: 'ready'; repos: GitHubRepo[] }
+  | { status: 'limited' | 'error' };
 
-  if (!response.ok) {
-    throw new Error(`GitHub API request failed: ${response.status}`);
+const portfolioRepos = new Set([
+  'qurbaneliii.github.io',
+  'teknofest',
+  'my_teknofest_projects',
+  ...projects.map(({ repository }) => new URL(repository).pathname.split('/')[2].toLowerCase()),
+]);
+
+export async function fetchPublicRepos(): Promise<RepoResult> {
+  try {
+    const response = await fetch(
+      'https://api.github.com/users/qurbaneliii/repos?per_page=30&sort=updated&direction=desc',
+      { signal: AbortSignal.timeout(6000) },
+    );
+
+    if (response.status === 403 || response.status === 429) return { status: 'limited' };
+    if (!response.ok) return { status: 'error' };
+
+    const repos: GitHubRepo[] = await response.json();
+
+    return {
+      status: 'ready',
+      repos: repos.filter(({ name, size, fork, archived }) =>
+        size > 0 && !fork && !archived && !portfolioRepos.has(name.toLowerCase()),
+      ).slice(0, 3),
+    };
+  } catch {
+    return { status: 'error' };
   }
-
-  const repos = (await response.json()) as GitHubRepo[];
-
-  return repos
-    .filter((repo) => !repo.fork && !repo.archived && repo.name !== 'qurbaneliii.github.io')
-    .sort((a, b) => new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime());
 }

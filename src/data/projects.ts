@@ -1,83 +1,142 @@
-export type ProjectStatus = 'Active MVP' | 'In progress' | 'Prototype' | 'Research project' | 'Data science project';
-
-export type Project = {
-  name: string;
-  repo: string;
-  demo?: string;
-  description: string;
-  problem: string;
-  tech: string[];
-  status: ProjectStatus;
-  tags: string[];
-  featured?: boolean;
+type ProjectLink = {
+  label: string;
+  href: string;
 };
 
-export const featuredProjects: Project[] = [
+export type Project = {
+  id: string;
+  name: string;
+  category: string;
+  summary: string;
+  tech: string[];
+  repository: string;
+  evidence: ProjectLink;
+  proof?: string;
+  linkNote?: string;
+  image?: {
+    src: string;
+    width: number;
+    height: number;
+    alt: string;
+    caption: string;
+  };
+};
+
+export const colorectalStudy = {
+  id: 'colorectal-field-cancerization',
+  name: 'The field effect in colorectal cancer',
+  category: 'Transcriptomics research',
+  summary:
+    'A reanalysis of public microarray cohorts to investigate gene-expression changes in normal-appearing tissue adjacent to colorectal tumors.',
+  methods:
+    'The study uses paired expression analysis and patient-grouped nested validation. The external analysis evaluates a two-gene model with a threshold fixed on the development cohort.',
+  proof: 'The field analysis reported 101 candidate genes, with 74 retaining support after tissue-composition adjustment.',
+  tech: ['R', 'Bioconductor', 'limma', 'Python', 'scikit-learn'],
+  repository: 'https://github.com/qurbaneliii/colorectal-field-cancerization',
+  evidence: {
+    label: 'Read the validation report',
+    href: 'https://github.com/qurbaneliii/colorectal-field-cancerization/blob/9f721db1d498444996df13f54cb6a478554ca83b/reports/external_validation_report.md',
+  },
+  manuscript: 'https://github.com/qurbaneliii/colorectal-field-cancerization/blob/main/manuscript/manuscript.md',
+  externalCohort: 'GSE41258 · Tumor vs. normal colon',
+  chart: {
+    src: '/projects/colorectal-roc-pr.webp',
+    width: 1100,
+    height: 579,
+    alt: 'ROC and precision-recall curves for tumor versus normal colon on GSE41258',
+    original: 'https://github.com/qurbaneliii/colorectal-field-cancerization/blob/9f721db1d498444996df13f54cb6a478554ca83b/results/figures/external_validation_roc_pr.png',
+  },
+  results: [
+    { value: '0.9829', label: 'ROC-AUC' },
+    { value: '0.8282', label: 'Macro-F1' },
+    { value: '190', label: 'Patients' },
+  ],
+  scope:
+    'These results describe retrospective tumor-versus-normal classification. The healthy-versus-adjacent field-effect question still needs independent validation.',
+} satisfies Project & {
+  methods: string;
+  manuscript: string;
+  externalCohort: string;
+  chart: { src: string; width: number; height: number; alt: string; original: string };
+  results: { value: string; label: string }[];
+  scope: string;
+};
+
+export const productProjects: Project[] = [
   {
-    name: 'AI Social Media Manager / ARIA',
-    repo: 'https://github.com/qurbaneliii/AI-Social-Media-Manager',
-    demo: 'https://qurbaneliii.github.io/AI-Social-Media-Manager/',
-    description:
-      'AI-powered social media workspace for planning, generating, reviewing, scheduling, and optimizing multi-platform content.',
-    problem:
-      'Turns brand rules, posting goals, approval flows, and platform requirements into structured AI-assisted workflows.',
-    tech: ['Python', 'FastAPI', 'Next.js', 'React', 'TypeScript', 'OpenAI', 'Prisma', 'Docker'],
-    status: 'Active MVP',
-    tags: ['AI product', 'Automation', 'LLM', 'Full-stack'],
-    featured: true,
+    id: 'ddr-intelligence',
+    name: 'DDR Intelligence',
+    category: 'Document intelligence',
+    summary:
+      'Turns daily drilling PDFs and pressure plots into a searchable evidence base. Answers and extracted values can be traced back to source documents.',
+    tech: ['Python', 'Streamlit', 'PostgreSQL', 'scikit-learn'],
+    repository: 'https://github.com/qurbaneliii/ddr-ai-system',
+    evidence: {
+      label: 'View evaluation',
+      href: 'https://github.com/qurbaneliii/ddr-ai-system/blob/1ec19012f7f0f1c3780f4d82dda186b901ea0c84/ddr_ai_system/docs/EVALUATION.md',
+    },
+    proof: 'Committed snapshot with 1,000 reports and 10,983 operation records.',
+    image: {
+      src: '/projects/ddr-overview.webp',
+      width: 960,
+      height: 600,
+      alt: 'DDR Intelligence dashboard showing report counts, operations, and processing coverage',
+      caption: 'Report coverage dashboard',
+    },
   },
   {
-    name: 'SQL AI Copilot',
-    repo: 'https://github.com/qurbaneliii/SQL-ai-plugin',
-    description:
-      'PostgreSQL-focused AI sidecar for SQL generation, explanation, fixes, optimization, schema help, and result summaries.',
-    problem:
-      'Helps developers work with SQL more safely through schema context, provider routing, read-only execution, and validation.',
-    tech: ['Python', 'FastAPI', 'React', 'TypeScript', 'Vite', 'PostgreSQL', 'OpenAI', 'Ollama', 'sqlglot'],
-    status: 'In progress',
-    tags: ['Developer tool', 'SQL', 'LLM', 'FastAPI'],
-    featured: true,
-  },
-  {
-    name: 'Excel AI Assistant',
-    repo: 'https://github.com/qurbaneliii/excel-plugin',
-    demo: 'https://excel-plugin-inky.vercel.app',
-    description:
-      'Microsoft Excel Office Add-in MVP with an AI-assisted task pane for formulas, range analysis, cleaning plans, and reports.',
-    problem:
-      'Sends safe spreadsheet context to a backend and writes results back through deterministic Office.js actions.',
-    tech: ['Python', 'FastAPI', 'React', 'TypeScript', 'Office.js', 'OpenAI', 'Ollama'],
-    status: 'Prototype',
-    tags: ['Excel', 'AI assistant', 'Office Add-in', 'Automation'],
-    featured: true,
-  },
-  {
-    name: 'TEKNOFEST Genetic Variant Classifier',
-    repo: 'https://github.com/qurbaneliii/Teknofest',
-    description:
-      'Healthcare AI and clinical genomics pipeline for missense variant pathogenicity prediction.',
-    problem:
-      'Builds a reproducible ML workflow with leakage-aware data prep, validation, LightGBM modeling, explainability, and reports.',
-    tech: ['Python', 'pandas', 'scikit-learn', 'LightGBM', 'XGBoost', 'CatBoost', 'Optuna', 'SHAP', 'Jupyter'],
-    status: 'Research project',
-    tags: ['Healthcare AI', 'Bioinformatics', 'ML', 'Explainability'],
-    featured: true,
-  },
-  {
-    name: 'Kinetix Flow',
-    repo: 'https://github.com/qurbaneliii/kinetix-flow',
-    description:
-      'Machine learning project for forecasting Baku metro passenger flow and transit load patterns.',
-    problem:
-      'Explores how transport data can support passenger-flow forecasting and operational planning using temporal and station-level features.',
-    tech: ['Python', 'Jupyter Notebook', 'XGBoost', 'Feature engineering'],
-    status: 'Data science project',
-    tags: ['Forecasting', 'Urban analytics', 'ML', 'Data science'],
-    featured: true,
+    id: 'aria',
+    name: 'ARIA',
+    category: 'AI product',
+    summary:
+      'A workspace for drafting social content, reviewing it against brand context, and approving it for scheduling.',
+    tech: ['Next.js', 'TypeScript', 'FastAPI', 'PostgreSQL'],
+    repository: 'https://github.com/qurbaneliii/AI-Social-Media-Manager',
+    evidence: {
+      label: 'Open preview',
+      href: 'https://qurbaneliii.github.io/AI-Social-Media-Manager/',
+    },
+    proof: 'Guided content creation and a dedicated approval queue.',
+    linkNote: 'Choose “Continue as Preview User” on the sign-in screen.',
+    image: {
+      src: '/projects/aria-create.webp',
+      width: 960,
+      height: 600,
+      alt: 'ARIA workspace showing the guided content creation process from topic selection to review and confirmation',
+      caption: 'Guided content creation',
+    },
   },
 ];
 
-export const repoStatsFallback = {
-  profileUrl: 'https://github.com/qurbaneliii',
-  publicRepoCount: 20,
-};
+export const supportingProjects: Project[] = [
+  {
+    id: 'flowpilot',
+    name: 'FlowPilot MCP',
+    category: 'Workflow automation',
+    summary:
+      'Builds an executable workflow graph from a request, tracks run state, and pauses for human approval before a GitHub write.',
+    tech: ['FastAPI', 'Next.js', 'PostgreSQL', 'React Flow'],
+    repository: 'https://github.com/qurbaneliii/FlowPilot-MCP--AI-Workflow-Automation-Builder',
+    evidence: {
+      label: 'Read an example report',
+      href: 'https://github.com/qurbaneliii/FlowPilot-MCP--AI-Workflow-Automation-Builder/blob/faaffebdfe4fbd1be84c7fe6433ec888c533ec79/examples/sample_repo_audit_report.md',
+    },
+    proof: 'Approval and resume flows are covered by the MVP test suite.',
+  },
+  {
+    id: 'sql-ai-copilot',
+    name: 'SQL AI Copilot',
+    category: 'Developer tool',
+    summary:
+      'Uses PostgreSQL schema context to draft, explain, and validate SQL, with read-only result previews.',
+    tech: ['PostgreSQL', 'FastAPI', 'TypeScript', 'SQLGlot'],
+    repository: 'https://github.com/qurbaneliii/SQL-ai-plugin',
+    evidence: {
+      label: 'Try sample demo',
+      href: 'https://qurbaneliii.github.io/SQL-ai-plugin/',
+    },
+    linkNote: 'The public demo uses sample data.',
+  },
+];
+
+export const projects: Project[] = [colorectalStudy, ...productProjects, ...supportingProjects];

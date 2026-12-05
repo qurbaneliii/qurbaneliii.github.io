@@ -1,41 +1,65 @@
-import { Github } from 'lucide-react';
+import { Github, Menu, X } from 'lucide-react';
+import { useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
+import { profile } from '../data/profile';
 
 const navItems = [
+  { label: 'Work', href: '#projects' },
   { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Focus', href: '#focus' },
   { label: 'Contact', href: '#contact' },
 ];
 
 export function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+
+  function handleEscape(event: KeyboardEvent<HTMLElement>) {
+    if (menuOpen && event.key === 'Escape') {
+      event.preventDefault();
+      setMenuOpen(false);
+      menuButton.current?.focus();
+    }
+  }
+
+  function followSection(event: MouseEvent<HTMLAnchorElement>) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const section = document.getElementById(event.currentTarget.hash.slice(1));
+    section?.focus({ preventScroll: true });
+    setMenuOpen(false);
+  }
+
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-ink/80 backdrop-blur-xl">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
-        <a href="#home" className="flex items-center gap-3 text-sm font-semibold text-white">
-          <span className="grid h-9 w-9 place-items-center rounded-xl border border-teal-300/30 bg-teal-300/10 text-teal-200">
-            QF
-          </span>
-          <span className="hidden sm:block">Qurbanəli Feyzullayev</span>
+    <header
+      className="site-header"
+      onKeyDown={handleEscape}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
+      }}
+    >
+      <nav className="shell nav" aria-label="Main navigation">
+        <a href="#home" className="brand" aria-label={profile.name + ', home'} onClick={followSection}>
+          <span className="brand-mark" aria-hidden="true">QF</span>
+          <span aria-hidden="true">{profile.name}</span>
         </a>
-
-        <div className="hidden items-center gap-6 md:flex">
-          {navItems.map((item) => (
-            <a key={item.href} href={item.href} className="text-sm text-slate-300 transition hover:text-white">
-              {item.label}
-            </a>
-          ))}
-        </div>
-
-        <a
-          href="https://github.com/qurbaneliii"
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-teal-300/50 hover:bg-teal-300/10 hover:text-white"
+        <button
+          type="button"
+          className="menu-toggle"
+          ref={menuButton}
+          aria-controls="site-links"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen(!menuOpen)}
         >
-          <Github className="h-4 w-4" aria-hidden="true" />
-          GitHub
-        </a>
+          {menuOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
+          Menu
+        </button>
+        <div id="site-links" className="nav-links" data-open={menuOpen}>
+          {navItems.map(({ label, href }) => (
+            <a key={href} href={href} onClick={followSection}>{label}</a>
+          ))}
+          <a className="nav-github" href={profile.github}>
+            <Github size={17} aria-hidden="true" /> GitHub
+          </a>
+        </div>
       </nav>
     </header>
   );
